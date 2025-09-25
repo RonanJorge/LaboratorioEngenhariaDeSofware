@@ -1,34 +1,23 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<div class="container mt-4">
+    <h1>Lista de Caminhões</h1>
 
-    <!-- Importa o HEAD -->
-    <th:block th:replace="fragmentos/head :: head('Lista de  Caminhões')"></th:block>
+    <!-- Link para o formulário de cadastro -->
+    <a th:href="@{/caminhao/formulario}" class="btn btn-primary mb-3">
+        <i class="fa fa-plus"></i> Novo Caminhão
+    </a>
 
-<body>
-    <!-- Importa o HEADER -->
-    <th:block th:replace="fragmentos/header :: header('caminhões')"></th:block>
-
-    <div class="container mt-4">
-        <h1>Lista de Caminhões</h1>
-
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>Modelo</th>
-                    <th>Placa</th>
-                </tr>
-            </thead>
-            <tbody>
-                <!-- Percorre a lista de caminhões passada pelo Controller -->
-                <tr th:each="c : ${lista}">
-                    <td th:text="${c.modelo}"></td>
-                    <td th:text="${c.placa}"></td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <!-- Importa o FOOTER -->
-    <th:block th:replace="fragmentos/footer :: footer"></th:block>
-</body>
-</html>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Modelo</th>
+                <th>Placa</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="c : ${lista}">
+                <td th:text="${c.modelo}"></td>
+                <td th:text="${c.placa}"></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
