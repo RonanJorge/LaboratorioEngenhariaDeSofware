@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title th:text="${caminhao.id != null} ? 'Editar Caminhão' : 'Novo Caminhão'">Formulário Caminhão</title>
+</head>
+<body>
+    <h1 th:text="${caminhao.id != null} ? 'Editar Caminhão' : 'Novo Caminhão'">Formulário Caminhão</h1>
+
+    <form th:action="@{/caminhao}" th:object="${caminhao}" method="post">
+
+        <!-- Se for editar, envia o ID escondido -->
+        <input type="hidden" th:if="${caminhao.id != null}" th:field="*{id}" />
+
+        <label for="modelo">Modelo:</label>
+        <input type="text" id="modelo" th:field="*{modelo}" placeholder="Modelo" required />
+        <br />
+
+        <label for="placa">Placa:</label>
+        <input type="text" id="placa" th:field="*{placa}" placeholder="Placa" required />
+        <br />
+
+        <button type="submit" th:text="${caminhao.id != null} ? 'Atualizar' : 'Salvar'">Salvar</button>
+        <a href="/caminhao">Cancelar</a>
+    </form>
+</body>
+</html>

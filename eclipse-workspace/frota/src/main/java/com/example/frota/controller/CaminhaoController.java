@@ -36,4 +36,6 @@ public class CaminhaoController {
         repository.save(caminhao);
         return "redirect:/caminhao";
     }
+    
+ 
 }

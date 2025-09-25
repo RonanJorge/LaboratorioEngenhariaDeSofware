@@ -1,4 +1,8 @@
-<div class="container mt-4">
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/head :: head}"></head>
+<body>
+<header th:replace="~{fragmentos/header :: header(activePage='caminhao')}"></header>
     <h1>Lista de Caminhões</h1>
 
     <!-- Link para o formulário de cadastro -->
@@ -11,6 +15,7 @@
             <tr>
                 <th>Modelo</th>
                 <th>Placa</th>
+                <th>Ações</th>
             </tr>
         </thead>
         <tbody>
@@ -20,4 +25,5 @@
             </tr>
         </tbody>
     </table>
-</div>
+</body>
+</html>

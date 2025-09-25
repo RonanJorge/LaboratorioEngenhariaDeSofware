@@ -1,0 +1,23 @@
+<div class="container mt-4">
+    <h1>Lista de Caminhões</h1>
+
+    <!-- Link para o formulário de cadastro -->
+    <a th:href="@{/caminhao/formulario}" class="btn btn-primary mb-3">
+        <i class="fa fa-plus"></i> Novo Caminhão
+    </a>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Modelo</th>
+                <th>Placa</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="c : ${lista}">
+                <td th:text="${c.modelo}"></td>
+                <td th:text="${c.placa}"></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
